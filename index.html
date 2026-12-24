@@ -109,9 +109,31 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
+		<script>
+(function () {
+	// 화면을 아주 촘촘하게 그리면 아이폰 메모리가 모자람. 두 배까지만
+	const real = window.devicePixelRatio || 1;
+	try { Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => Math.min(2, real) }); } catch (e) {}
+	if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+	let shown = false;
+	function again() {
+		if (shown) return;
+		shown = true;
+		const b = document.createElement('div');
+		b.id = 'again';
+		b.style.cssText = 'position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;text-align:center;background:#2b1a12;color:#fff4dc;font:600 21px/1.7 -apple-system,sans-serif;padding:24px';
+		b.innerHTML = '<div>폰 메모리가 모자라 화면이 꺼졌어요<br>저장한 데부터 이어서 할 수 있어요<br><span style="display:inline-block;margin:22px 0;padding:12px 34px;border-radius:20px;background:#ffc531;color:#2b1a12">다시 열기</span><br><small style="font-size:15px;opacity:.8">또 이러면 사파리를 완전히 껐다 켜 주세요<br>방문 기록은 지우지 마세요. 저장이 같이 지워져요</small></div>';
+		b.addEventListener('click', () => location.reload());
+		document.body.appendChild(b);
+	}
+	document.getElementById('canvas').addEventListener('webglcontextlost', again);
+	const note = document.getElementById('status-notice');
+	new MutationObserver(() => { if (note.textContent.trim() !== '') again(); }).observe(note, { childList: true, subtree: true });
+})();
+</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":52317388,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":52409584,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

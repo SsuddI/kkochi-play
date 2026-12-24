@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>꼬치에 꽂히다 로그인</title>
+<style>
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: #2b1a12; color: #fff4dc; font: 600 21px/1.7 -apple-system, sans-serif; padding: 24px; box-sizing: border-box }
+a { display: inline-block; margin-top: 22px; padding: 12px 34px; border-radius: 20px; background: #ffc531; color: #2b1a12; text-decoration: none }
+</style>
+</head>
+<body>
+<div><span id="say">게임으로 돌아가는 중이에요</span><br><a id="go" href="./">게임으로 돌아가기</a></div>
+<script>
+// 구글 로그인을 마치면 오는 곳. 인터넷 판이면 게임에 남겨 주고, 안드로이드면 앱을 다시 엶
+const got = location.hash.slice(1);
+const state = new URLSearchParams(got).get('state') || '';
+const go = document.getElementById('go');
+history.replaceState(null, '', location.pathname);
+if (/^a[0-9a-f]{32}$/.test(state)) {
+	go.href = 'kkochi://login#' + got;
+	location.href = go.href;
+} else if (/^w[0-9a-f]{32}$/.test(state)) {
+	localStorage.setItem('kkochi_login', got);
+	location.replace('./');
+} else {
+	document.getElementById('say').textContent = '게임에서 다시 로그인해 주세요';
+}
+</script>
+</body>
+</html>
