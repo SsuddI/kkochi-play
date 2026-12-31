@@ -15,6 +15,17 @@ a { display: inline-block; margin-top: 22px; padding: 12px 34px; border-radius: 
 <div><span id="say">게임으로 돌아가는 중이에요</span><br><a id="go" href="./">게임으로 돌아가기</a></div>
 <script>
 // 구글 로그인을 마치면 오는 곳. 인터넷 판이면 게임에 남겨 주고, 안드로이드면 앱을 다시 엶
+// 폰 언어로 보여 줌
+const lang = (navigator.language || 'ko').slice(0, 2);
+const [title, back, again] = ({
+	ko: ['꼬치에 꽂히다 로그인', ['게임으로 돌아가는 중이에요', '게임으로 돌아가기'], '게임에서 다시 로그인해 주세요'],
+	ja: ['串にハマる ログイン', ['ゲームに戻っています', 'ゲームに戻る'], 'ゲームからもう一度ログインしてください'],
+	zh: ['串燒上癮 登入', ['正在返回遊戲', '返回遊戲'], '請回到遊戲重新登入']
+})[lang] || ['Stuck on Skewers sign-in', ['Taking you back to the game', 'Back to the game'], 'Please sign in again from the game'];
+document.documentElement.lang = lang;
+document.title = title;
+document.getElementById('say').textContent = back[0];
+document.getElementById('go').textContent = back[1];
 const got = location.hash.slice(1);
 const state = new URLSearchParams(got).get('state') || '';
 const go = document.getElementById('go');
@@ -26,7 +37,7 @@ if (/^a[0-9a-f]{32}$/.test(state)) {
 	localStorage.setItem('kkochi_login', got);
 	location.replace('./');
 } else {
-	document.getElementById('say').textContent = '게임에서 다시 로그인해 주세요';
+	document.getElementById('say').textContent = again;
 }
 </script>
 </body>
